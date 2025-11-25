@@ -1,0 +1,13 @@
+services:
+  web:
+    image: node:22-slim
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    # dev 環境掛 volumes：你在 Mac 改檔案，容器裡馬上看到
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: sh -c "npm install && npm run dev"
