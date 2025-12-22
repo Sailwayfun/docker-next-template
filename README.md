@@ -1,38 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Docker Next.js Template
 
-## Getting Started
+Opinionated Next.js template with local and Docker workflows.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 20+ (for local dev)
+- Docker Desktop (for containerized dev/prod)
+
+## Quick Start (Local)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quick Start (Docker Dev)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev:docker
+```
 
-## Learn More
+This starts the dev server in a container and binds to `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Build and Preview (Docker Prod)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build:docker
+npm run preview
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`build:docker` builds the production image and starts the container. `preview` runs the prod container without rebuilding.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/` app source
+- `public/` static assets
+- `docker-compose.dev.yml` local dev container
+- `docker-compose.prod.yml` production image + runtime
+- `Dockerfile` build and runtime stages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# docker-next-template
-# docker-next-template
+## Typical Customization
+
+1. Update `package.json` name, version, and scripts if needed.
+2. Replace `src/` and `public/` with your app.
+3. Adjust Docker settings (ports, env vars) in the compose files.
+
+## Useful Commands
+
+```bash
+npm run dev        # local dev
+npm run dev:docker # docker dev
+npm run build      # next build
+npm run start      # next start
+npm run preview    # docker prod run
+```
